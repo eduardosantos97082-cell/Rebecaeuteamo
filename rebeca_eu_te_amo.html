@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebeca, Eu Te Amo</title>
+<style>
+  body {
+    background-color: black;
+    color: #d200ff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  .container {
+    text-align: center;
+    animation: glow 1.5s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #d200ff, 0 0 10px #d200ff, 0 0 20px #ff00ff; }
+    to { text-shadow: 0 0 20px #ff00ff, 0 0 30px #ff4dff, 0 0 40px #ff99ff; }
+  }
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff4dff;
+    pointer-events: none;
+    animation: floatUp 2s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+  }
+  .poem {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    color: #ffccff;
+    text-shadow: 0 0 10px #ff00ff;
+    animation: fadeInOut 5s forwards;
+  }
+  @keyframes fadeInOut {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container" id="phrases"></div>
+<div id="poemBox"></div>
+
+<script>
+const phrases = [
+    "Rebeca, I love you", "Rebeca, je t'aime", "Rebeca, ti amo", "Rebeca, te amo",
+    "Rebeca, ich liebe dich", "Rebeca, eu te amo", "Rebeca, я тебя люблю",
+    "Rebeca, te iubesc", "Rebeca, 我爱你", "Rebeca, 사랑해", "Rebeca, أحبك",
+    "Rebeca, Σ' αγαπώ", "Rebeca, te quiero", "Rebeca, jeg elsker deg",
+    "Rebeca, ich liebe dich", "Rebeca, אני אוהב אותך", "Rebeca, te volim"
+];
+
+const poems = [
+    "Amar é cansar-se de estar só: é, portanto, um covarde.",
+    "O amor é uma companhia. Já não sei andar só pelos caminhos.",
+    "Tudo vale a pena quando a alma não é pequena.",
+    "O valor das coisas não está no tempo que elas duram, mas na intensidade com que acontecem.",
+    "Tenho em mim todos os sonhos do mundo.",
+    "Ser feliz é deixar de ser vítima dos problemas e se tornar autor da própria história."
+];
+
+// Preenche a tela com frases
+let phrasesHTML = "";
+for (let i = 0; i < phrases.length; i++) {
+    phrasesHTML += `<div>${phrases[i]}</div>`;
+}
+document.getElementById("phrases").innerHTML = phrasesHTML;
+
+// Evento de clique para corações e poemas
+document.addEventListener("click", function(e) {
+    for (let i = 0; i < 5; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = (e.clientX + (Math.random() * 50 - 25)) + "px";
+        heart.style.top = (e.clientY + (Math.random() * 50 - 25)) + "px";
+        heart.innerText = "❤️ " + phrases[Math.floor(Math.random() * phrases.length)];
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }
+    const poem = document.createElement("div");
+    poem.className = "poem";
+    poem.innerText = poems[Math.floor(Math.random() * poems.length)];
+    document.getElementById("poemBox").appendChild(poem);
+    setTimeout(() => poem.remove(), 5000);
+});
+</script>
+</body>
+</html>
